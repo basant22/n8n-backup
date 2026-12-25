@@ -1,0 +1,104 @@
+{
+  "id": "0OfMJASvAGoIRt4K",
+  "name": "Hindi_Speech_Tool",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-04T07:19:01.320Z",
+  "updatedAt": "2026-12-04T07:37:06.017Z",
+  "isArchived": false,
+  "versionId": "f8d0f8c1-8a24-404b-a0c6-8ff9bd32bfd8",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"gemini-3.8-flash-tts\",\n  \"input\": [\n    {\n      \"type\": \"user_input\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"नमस्ते! आप कैसे हैं? आपका दिन शुभ हो।\",\n          \"annotations\": [\n            {\n              \"type\": \"speech_metadata\",\n              \"style\": \"natural and friendly\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"response_format\": {\n    \"type\": \"audio\"\n  },\n  \"generation_config\": {\n    \"speech_config\": [\n      {\n        \"voice\": \"Kore\"\n      }\n    ]\n  }\n}",
+        "options": {
+          "response": {
+            "response": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "578861a1-9522-4186-92ce-13f5f2aec6e8",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "J7ZxdOHc1sEwRUzi",
+          "cachedResultName": "My Sub-Workflow 1"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "74f47e46-75b6-4e16-a4ee-b8f36ea3d126",
+      "name": "Execute Workflow"
+    }
+  ],
+  "connections": {
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "0OfMJASvAGoIRt4K",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-04T07:19:01.343Z",
+      "updatedAt": "2026-12-04T07:19:01.343Z"
+    }
+  ],
+  "activeVersion": null
+}
