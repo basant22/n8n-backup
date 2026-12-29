@@ -1,0 +1,53 @@
+{
+  "id": "Q5HkPkXtgoRSezZr",
+  "name": "B",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-04T14:52:23.019Z",
+  "updatedAt": "2026-12-04T14:56:12.710Z",
+  "isArchived": false,
+  "versionId": "d1c3b4d0-191d-468a-8913-08d6a0754651",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Name"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "85ceada7-e7ff-49fb-9c77-6392ca5efb4c",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "connections": {},
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Q5HkPkXtgoRSezZr",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-04T14:52:23.029Z",
+      "updatedAt": "2026-12-04T14:52:23.029Z"
+    }
+  ],
+  "activeVersion": null
+}
