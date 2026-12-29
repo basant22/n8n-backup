@@ -1,0 +1,102 @@
+{
+  "id": "USckr6xpvnOfFUuL",
+  "name": "whatsapp",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-11-23T13:31:54.632Z",
+  "updatedAt": "2026-11-29T15:40:27.733Z",
+  "isArchived": false,
+  "versionId": "86bdd2ac-a7e9-4833-9463-87217c11e03e",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1481665078358898",
+        "recipientPhoneNumber": "+917503103938",
+        "textBody": "Working",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2dfda5a0-a822-43e7-b8fe-035fd35251b5",
+      "name": "Send message",
+      "webhookId": "e7975432-6a54-40a4-88ac-f23b21fae077",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "5hbJopkG3auHY8CQ",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f2777ddf-a130-472a-a243-65f19a967c41",
+      "name": "WhatsApp Trigger",
+      "webhookId": "c41ab52b-8858-43ec-82b2-8709cd6bfcf8",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "3ZMN69PLdpbQhqoO",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Send message": {
+      "main": [
+        []
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "USckr6xpvnOfFUuL",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-11-23T13:31:54.642Z",
+      "updatedAt": "2026-11-23T13:31:54.642Z"
+    }
+  ],
+  "activeVersion": null
+}
