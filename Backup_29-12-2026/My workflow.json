@@ -1,0 +1,165 @@
+{
+  "id": "Ry7fGFru3jlwEut9",
+  "name": "My workflow",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-28T08:44:06.927Z",
+  "updatedAt": "2026-12-28T14:04:45.247Z",
+  "isArchived": false,
+  "versionId": "03bd6f72-5003-49d0-8fd4-1bb96c68ba28",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.blocks[0].elements[0].elements[0].text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -112,
+        -208
+      ],
+      "id": "93b50410-d989-485a-beae-f5d6b63340b4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        112
+      ],
+      "id": "bbde49bc-0c00-4d73-b013-b60c5b8ada64",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0D0K1B50DU",
+          "mode": "list",
+          "cachedResultName": "youtube"
+        },
+        "text": "asa",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        176,
+        -160
+      ],
+      "id": "2e446608-eaa1-40e2-9dc8-9619d9e2031c",
+      "name": "Send a message1",
+      "webhookId": "e34d57dd-01ed-470b-8485-f5246995d28b",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "5MumqOyvxdEXVJr3",
+          "name": "Slack account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "trigger": [
+          "app_mention"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0D0K1B50DU",
+          "mode": "list",
+          "cachedResultName": "youtube"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -160
+      ],
+      "id": "1a178787-6d98-46f6-9c1d-43e568460c67",
+      "name": "Slack Trigger",
+      "webhookId": "9e5e3bbf-c906-4701-b2de-440fc2153ef7",
+      "credentials": {
+        "slackApi": {
+          "id": "8WsHpXnClFP4bWTI",
+          "name": "Slack account 3"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "Ry7fGFru3jlwEut9",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-28T08:44:06.942Z",
+      "updatedAt": "2026-12-28T08:44:06.942Z"
+    }
+  ],
+  "activeVersion": null
+}
