@@ -1,0 +1,206 @@
+{
+  "id": "xCVU3nM9jxs5QpKR",
+  "name": "HanleError",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-12T07:38:58.818Z",
+  "updatedAt": "2026-12-12T09:22:52.178Z",
+  "isArchived": false,
+  "versionId": "fe4f5590-7158-4366-919e-1c2e16d8d77d",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -16
+      ],
+      "id": "8e9d9775-60a0-42e3-97fb-6d96690679df",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nreturn[\n  {\n    json:{name:'Breat', url:'https://jsonplaceholder.typicode.com/users/1'}\n  },\n   {\n     json:{name:'Jems', url:'https://jsonplaceholder.typicode.com/users/99'}\n   },\n   {\n     json:{name:'Kurtis ', url:'https://jsonplaceholder.typicode.com/users/7'}\n   },\n  \n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        -16
+      ],
+      "id": "c0d13dd6-8f9c-40b8-bc08-c19cf1331054",
+      "name": "Code in JavaScript",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -64,
+        -48
+      ],
+      "id": "d3c40ed0-e5c5-4424-9fd0-c13d788aa496",
+      "name": "HTTP Request",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        -128
+      ],
+      "id": "033310fe-bd59-4303-9a35-617d1e5f9569",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0b8e9bf-0ade-49dc-bd59-9675c6554616",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "503bff2c-2ee1-465b-91b3-1dd08f0320c1",
+              "name": "error.message",
+              "value": "={{ $json.error.message }}",
+              "type": "string"
+            },
+            {
+              "id": "deecaa87-aa69-47f8-bd4c-a0d9733be352",
+              "name": "error.status",
+              "value": "={{ $json.error.status }}",
+              "type": "number"
+            },
+            {
+              "id": "7e997870-fe0e-4be7-b85a-80c4d8713ea8",
+              "name": "error.code",
+              "value": "={{ $json.error.code }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        160,
+        48
+      ],
+      "id": "5be50f6b-4b4c-4816-8351-7e02e3c6d416",
+      "name": "Edit Fields1"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "Code in JavaScript": [
+      {
+        "json": {
+          "name": "Breat",
+          "url": "https://jsonplaceholder.typicode.com/users/1"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "name": "Jems",
+          "url": "https://jsonplaceholder.typicode.com/users/99"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "name": "Kurtis ",
+          "url": "https://jsonplaceholder.typicode.com/users/7"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "xCVU3nM9jxs5QpKR",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-12T07:38:58.835Z",
+      "updatedAt": "2026-12-12T07:38:58.835Z"
+    }
+  ],
+  "activeVersion": null
+}
