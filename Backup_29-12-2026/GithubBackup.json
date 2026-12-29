@@ -1,0 +1,294 @@
+{
+  "id": "v82FHsAOn2LRXtvs",
+  "name": "GithubBackup",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-25T09:14:59.665Z",
+  "updatedAt": "2026-12-29T09:58:19.814Z",
+  "isArchived": false,
+  "versionId": "6db5272a-92a2-476f-a209-355e7e502752",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -656,
+        -256
+      ],
+      "id": "78d8cd2a-e558-4f7c-997c-f2abcb14ccf6",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -256
+      ],
+      "id": "9f1fc40b-6b2f-4172-9515-66c83f179a7a",
+      "name": "Get many workflows",
+      "credentials": {
+        "n8nApi": {
+          "id": "uhqJcgDbBLL8eLz2",
+          "name": "n8n account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5775334f-83eb-43fc-8d58-b24d588af228",
+              "name": "folderName",
+              "value": "=Backup_{{ $now.format('dd-MM-yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -496,
+        -256
+      ],
+      "id": "54753fd0-5368-4670-81e4-c24ea141f145",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -176,
+        -256
+      ],
+      "id": "fda3a4b2-4060-4fa4-a27c-8904228c0c59",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4c4b4223-3fef-4fb5-a84c-3fe072598dea",
+              "name": "nodes",
+              "value": "={{ JSON.stringify($json,null,2) }}",
+              "type": "string"
+            },
+            {
+              "id": "2334226f-e80c-406c-8aa8-7b2f1cd36e7c",
+              "name": "fileName",
+              "value": "={{ $json.name }}.json",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        -240
+      ],
+      "id": "3328e958-d3ca-4204-bd70-8d290ad41f89",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "nodes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        368,
+        -240
+      ],
+      "id": "db4122fd-2bad-4247-8241-5da9b34f0c41",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "basant22",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "n8n-backup",
+          "mode": "list",
+          "cachedResultName": "n8n-backup",
+          "cachedResultUrl": "https://github.com/basant22/n8n-backup"
+        },
+        "filePath": "={{ $('Edit Fields').item.json.folderName }}/{{ $('Edit Fields1').item.json.fileName }}",
+        "binaryData": true,
+        "commitMessage": "={{ $now.setZone('Asia/Kolkata').format('dd-MM-yyyy T') }} Backup completed"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        -32
+      ],
+      "id": "7622b226-a8b8-4931-9081-b72e3ab882f5",
+      "name": "Create a file",
+      "webhookId": "a51e41f4-8c88-4b7d-aa1a-e39bc4307717",
+      "credentials": {
+        "githubApi": {
+          "id": "7AizGfecQlIlvFRl",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sensitiveHeaders = new Set([\n  \"x-goog-api-key\",\n  \"authorization\",\n  \"x-api-key\",\n]);\n\nconst sanitizedItems = $input.all().map((item) => {\n  const workflow = JSON.parse(JSON.stringify(item.json));\n\n  if (Array.isArray(workflow.nodes)) {\n    for (const node of workflow.nodes) {\n      const params = node?.parameters?.headerParameters?.parameters;\n      if (Array.isArray(params)) {\n        for (const header of params) {\n          const headerName = String(header?.name ?? \"\").toLowerCase();\n          if (sensitiveHeaders.has(headerName)) {\n            header.value = \"{{ $env.GEMINI_API_KEY }}\"; // or \"\"\n          }\n        }\n      }\n    }\n  }\n\n  return { json: workflow };\n});\n\nreturn sanitizedItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -240
+      ],
+      "id": "27d9bef9-fa60-4538-8fc6-ad2ba1ad5cb9",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get many workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many workflows": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Create a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a file": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "Qc3uU59uyMQaoniI",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "v82FHsAOn2LRXtvs",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-25T09:14:59.738Z",
+      "updatedAt": "2026-12-25T09:14:59.738Z"
+    }
+  ],
+  "activeVersion": null
+}
