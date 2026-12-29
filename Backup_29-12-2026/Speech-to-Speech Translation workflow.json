@@ -1,0 +1,323 @@
+{
+  "id": "OJntAKmqX62Jfpli",
+  "name": "Speech-to-Speech Translation workflow",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-03T09:35:26.635Z",
+  "updatedAt": "2026-12-06T15:11:39.235Z",
+  "isArchived": false,
+  "versionId": "f7a573ef-daec-42f2-b6cc-bb5e6736946e",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -848,
+        -128
+      ],
+      "id": "56d76c4e-7343-4f41-ab17-8028cd86dd49",
+      "name": "Telegram Trigger",
+      "webhookId": "fd4e6e69-e128-4ae7-94b6-b248e2b463d2",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -704,
+        -80
+      ],
+      "id": "99bd39bf-8e61-45c5-82bc-aa80edee99a5",
+      "name": "Get a file",
+      "webhookId": "971c1911-3a07-463c-a488-b08339e5418d",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/transcriptions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "whisper-1"
+            },
+            {
+              "name": "response_format",
+              "value": "json"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -576,
+        -64
+      ],
+      "id": "8d5f58ad-f734-4952-b357-bbb04c08dd12",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "9RhnZwZH2RWXsk0E",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= convert this text to Hindi natural language:{{ $json.text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -432,
+        -48
+      ],
+      "id": "8c7e2b43-c83f-49f8-8b7d-93f09f51a87a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -448,
+        160
+      ],
+      "id": "04b25167-716c-45d9-9729-51a147b4293a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gemini-3.8-flash-tts\",\n  \"input\": [\n    {\n      \"type\": \"user_input\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"{{ $json.output }}\",\n          \"annotations\": [\n            {\n              \"type\": \"speech_metadata\",\n              \"style\": \"natural and friendly\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"response_format\": {\n    \"type\": \"audio\"\n  },\n  \"generation_config\": {\n    \"speech_config\": [\n      {\n        \"voice\": \"Kore\"\n      }\n    ]\n  }\n} ",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -160,
+        -48
+      ],
+      "id": "9078d882-53b2-472a-a251-27b5368a4578",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.steps[0].content[0].data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        -48
+      ],
+      "id": "fb43cd18-61a2-43ff-a1c0-5056b8c49368",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        -48
+      ],
+      "id": "a01d2a59-09c4-467c-93f8-5935ed753d70",
+      "name": "Send an audio file",
+      "webhookId": "6e6b75c1-7a8a-49bf-9221-5736328d6b9e",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Send an audio file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "OJntAKmqX62Jfpli",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-03T09:35:26.657Z",
+      "updatedAt": "2026-12-03T09:35:26.657Z"
+    }
+  ],
+  "activeVersion": null
+}
