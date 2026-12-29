@@ -1,0 +1,353 @@
+{
+  "id": "kECzvs62mhHeEPiM",
+  "name": "Gmail MCP Server",
+  "active": true,
+  "activeVersionId": "0dfe0945-9186-4f32-bb20-e2f06edf3b82",
+  "createdAt": "2026-12-19T13:57:16.679Z",
+  "updatedAt": "2026-12-29T09:56:36.488Z",
+  "isArchived": false,
+  "versionId": "5a47e406-4915-4199-9d6a-1a2c5c4718af",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "d0b6cb1c-e104-405d-a6ec-a694c9776b1e"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        -32
+      ],
+      "id": "0fea206b-cc73-47e1-9d19-94cc22835f5d",
+      "name": "MCP Server Trigger",
+      "webhookId": "d0b6cb1c-e104-405d-a6ec-a694c9776b1e"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        176
+      ],
+      "id": "ffdbb57e-3757-428d-82fb-b845ea8a50c2",
+      "name": "Send a message in Gmail",
+      "webhookId": "068eb51a-f861-4b69-901b-32dcd50a840a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        192
+      ],
+      "id": "412edbf9-09db-4b7f-9c2e-0ae081a90f90",
+      "name": "Get a message in Gmail",
+      "webhookId": "21be1878-1d04-4b93-b2bd-80c5b40577bf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "html",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        176
+      ],
+      "id": "08431bb2-543a-4014-a2f7-1b1aab8f6a8d",
+      "name": "Create a draft in Gmail",
+      "webhookId": "7f32183f-41fa-48b9-8ded-17d61e863c12",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "get",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        192
+      ],
+      "id": "7a322501-43d3-4346-b769-ea18202a9913",
+      "name": "Get a draft in Gmail",
+      "webhookId": "d9f1b77b-b6bb-4554-8684-c2b4946fdd4d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a draft in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a draft in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "kECzvs62mhHeEPiM",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-19T13:57:16.717Z",
+      "updatedAt": "2026-12-19T13:57:16.717Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "0dfe0945-9186-4f32-bb20-e2f06edf3b82",
+    "workflowId": "kECzvs62mhHeEPiM",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "d0b6cb1c-e104-405d-a6ec-a694c9776b1e"
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "0fea206b-cc73-47e1-9d19-94cc22835f5d",
+        "name": "MCP Server Trigger",
+        "webhookId": "d0b6cb1c-e104-405d-a6ec-a694c9776b1e"
+      },
+      {
+        "parameters": {
+          "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+          "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.gmailTool",
+        "typeVersion": 2.2,
+        "position": [
+          400,
+          176
+        ],
+        "id": "ffdbb57e-3757-428d-82fb-b845ea8a50c2",
+        "name": "Send a message in Gmail",
+        "webhookId": "068eb51a-f861-4b69-901b-32dcd50a840a",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "GJNaDRTp9dxayWTi",
+            "name": "Gmail account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "get",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}"
+        },
+        "type": "n8n-nodes-base.gmailTool",
+        "typeVersion": 2.2,
+        "position": [
+          240,
+          176
+        ],
+        "id": "412edbf9-09db-4b7f-9c2e-0ae081a90f90",
+        "name": "Get a message in Gmail",
+        "webhookId": "21be1878-1d04-4b93-b2bd-80c5b40577bf",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "GJNaDRTp9dxayWTi",
+            "name": "Gmail account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "draft",
+          "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+          "emailType": "html",
+          "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.gmailTool",
+        "typeVersion": 2.2,
+        "position": [
+          -16,
+          192
+        ],
+        "id": "08431bb2-543a-4014-a2f7-1b1aab8f6a8d",
+        "name": "Create a draft in Gmail",
+        "webhookId": "7f32183f-41fa-48b9-8ded-17d61e863c12",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "GJNaDRTp9dxayWTi",
+            "name": "Gmail account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "draft",
+          "operation": "get",
+          "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', ``, 'string') }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.gmailTool",
+        "typeVersion": 2.2,
+        "position": [
+          96,
+          208
+        ],
+        "id": "7a322501-43d3-4346-b769-ea18202a9913",
+        "name": "Get a draft in Gmail",
+        "webhookId": "d9f1b77b-b6bb-4554-8684-c2b4946fdd4d",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "GJNaDRTp9dxayWTi",
+            "name": "Gmail account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Send a message in Gmail": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a message in Gmail": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create a draft in Gmail": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get a draft in Gmail": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kumar basant.kumar.bui.22@gmail.com",
+    "name": "Version 0dfe0945",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-19T18:36:18.643Z",
+    "updatedAt": "2026-12-19T18:36:34.000Z"
+  }
+}
