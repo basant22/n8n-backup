@@ -1,0 +1,195 @@
+{
+  "id": "nasUGiuAQGW1uApC",
+  "name": "Postgres_fetch",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-22T14:41:28.471Z",
+  "updatedAt": "2026-12-29T09:49:17.294Z",
+  "isArchived": false,
+  "versionId": "a49d50f6-8bb7-4a49-bfbe-0c7f1d48b558",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -912,
+        -240
+      ],
+      "id": "67a6666d-69d1-4d1a-b86a-3d8a0fe110cd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bW88iiqLD6vVE0Md",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/bW88iiqLD6vVE0Md",
+          "cachedResultName": "Excel-data"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "excel"
+          },
+          "matchingColumns": [
+            "name"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        -384
+      ],
+      "id": "ee23127d-b7a1-463d-b34b-4b0078d02846",
+      "name": "Excel-data"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "rU70jSwAA4pXAdb2",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/rU70jSwAA4pXAdb2",
+          "cachedResultName": "Postgres-data1"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "postgres"
+          },
+          "matchingColumns": [
+            "name"
+          ],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        -224
+      ],
+      "id": "64f5a8f5-6eed-400c-85d1-743bd469a9bf",
+      "name": "Postgres-data"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "MFxMOPPlLWm0X6uW",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/MFxMOPPlLWm0X6uW",
+          "cachedResultName": "Uniq-data"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [
+            "name"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        -64
+      ],
+      "id": "bef6f89d-67ff-4cb0-b665-f5f6fb9b5f9e",
+      "name": "Unified-data"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Postgres-data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Excel-data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Unified-data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel-data": {
+      "main": [
+        []
+      ]
+    },
+    "Postgres-data": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "nasUGiuAQGW1uApC",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-22T14:41:28.486Z",
+      "updatedAt": "2026-12-22T14:41:28.486Z"
+    }
+  ],
+  "activeVersion": null
+}
