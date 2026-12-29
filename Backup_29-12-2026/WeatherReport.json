@@ -1,0 +1,316 @@
+{
+  "id": "7pcS8QPaMGANPyI2",
+  "name": "WeatherReport",
+  "active": true,
+  "activeVersionId": "f847d4ab-ba17-4410-8a4c-f4278bb3edde",
+  "createdAt": "2026-12-06T18:21:07.285Z",
+  "updatedAt": "2026-12-12T07:04:42.643Z",
+  "isArchived": false,
+  "versionId": "f847d4ab-ba17-4410-8a4c-f4278bb3edde",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "url": "http://api.weatherapi.com/v1/current.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "key"
+            },
+            {
+              "name": "q",
+              "value": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -320,
+        -128
+      ],
+      "id": "1e145347-bc1b-4fe4-a39d-c3912dbaa4fa",
+      "name": "HTTP Request",
+      "retryOnFail": false,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0fd7358b-38c2-42d9-92e2-b14a152e1d49",
+              "name": "response",
+              "value": "=\n🌤 Weather Update —{{ $json.location.name }}, {{ $json.location.country }}\n☁️ Condition:{{ $json.current.condition.text }}\n\n🌡 Temperature:{{ Math.round($json.current.temp_c) }}°C\n🤔 Feels Like:{{ Math.round($json.current.feelslike_c) }}°C\n💧 Humidity: {{ Math.round($json.current.humidity) }}%\n💨 Wind: {{ Math.round($json.current.wind_kph) }} km/s\n🧭 Pressure: {{ Math.round($json.current.precip_mm) }} mm",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -96,
+        -128
+      ],
+      "id": "6a735265-5cf0-490c-b932-588bc2bd752d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id  }}",
+        "text": "={{ $json.response }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        -128
+      ],
+      "id": "97e0b433-675c-49cf-a6ba-e458aed9268c",
+      "name": "Send a text message",
+      "webhookId": "bd55d82e-fd69-44fd-909e-06b1a70ec4a2",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -544,
+        -128
+      ],
+      "id": "898e834f-6024-414e-ac91-32d32e69b703",
+      "name": "Telegram Trigger",
+      "webhookId": "9784218d-58a0-4116-851e-371e14850470",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "Qc3uU59uyMQaoniI",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "7pcS8QPaMGANPyI2",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-06T18:21:07.306Z",
+      "updatedAt": "2026-12-06T18:21:07.306Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "f847d4ab-ba17-4410-8a4c-f4278bb3edde",
+    "workflowId": "7pcS8QPaMGANPyI2",
+    "nodes": [
+      {
+        "parameters": {
+          "url": "http://api.weatherapi.com/v1/current.json",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "key"
+              },
+              {
+                "name": "q",
+                "value": "={{ $json.message.text }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          -320,
+          -128
+        ],
+        "id": "1e145347-bc1b-4fe4-a39d-c3912dbaa4fa",
+        "name": "HTTP Request",
+        "retryOnFail": false,
+        "waitBetweenTries": 1000
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0fd7358b-38c2-42d9-92e2-b14a152e1d49",
+                "name": "response",
+                "value": "=\n🌤 Weather Update —{{ $json.location.name }}, {{ $json.location.country }}\n☁️ Condition:{{ $json.current.condition.text }}\n\n🌡 Temperature:{{ Math.round($json.current.temp_c) }}°C\n🤔 Feels Like:{{ Math.round($json.current.feelslike_c) }}°C\n💧 Humidity: {{ Math.round($json.current.humidity) }}%\n💨 Wind: {{ Math.round($json.current.wind_kph) }} km/s\n🧭 Pressure: {{ Math.round($json.current.precip_mm) }} mm",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          -96,
+          -128
+        ],
+        "id": "6a735265-5cf0-490c-b932-588bc2bd752d",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id  }}",
+          "text": "={{ $json.response }}",
+          "additionalFields": {
+            "appendAttribution": false
+          }
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          128,
+          -128
+        ],
+        "id": "97e0b433-675c-49cf-a6ba-e458aed9268c",
+        "name": "Send a text message",
+        "webhookId": "bd55d82e-fd69-44fd-909e-06b1a70ec4a2",
+        "credentials": {
+          "telegramApi": {
+            "id": "8XKENM2wdr6VCWDj",
+            "name": "Telegram account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "updates": [
+            "message"
+          ],
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.telegramTrigger",
+        "typeVersion": 1.5,
+        "position": [
+          -544,
+          -128
+        ],
+        "id": "898e834f-6024-414e-ac91-32d32e69b703",
+        "name": "Telegram Trigger",
+        "webhookId": "9784218d-58a0-4116-851e-371e14850470",
+        "credentials": {
+          "telegramApi": {
+            "id": "8XKENM2wdr6VCWDj",
+            "name": "Telegram account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "Send a text message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Telegram Trigger": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kumar basant.kumar.bui.22@gmail.com",
+    "name": "Version f847d4ab",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-12T06:57:41.232Z",
+    "updatedAt": "2026-12-12T07:02:46.000Z"
+  }
+}
