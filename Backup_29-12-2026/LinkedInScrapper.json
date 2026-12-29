@@ -1,0 +1,157 @@
+{
+  "id": "jZFakZLs9bGctRy6",
+  "name": "LinkedInScrapper",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-11T07:40:20.745Z",
+  "updatedAt": "2026-12-11T18:04:16.820Z",
+  "isArchived": false,
+  "versionId": "5e638dcb-a3e0-49d2-8149-87f2198d83d7",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -480,
+        -32
+      ],
+      "id": "ef9fc108-088e-4a2a-9e89-447fab2ef803",
+      "name": "Telegram Trigger",
+      "webhookId": "cfc1527a-a8d4-46f3-b34a-5a5dbc4cab85",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => {\n  const message = item.json.message || {};\n  const text = (message.text || '').trim();\n  const requester_chat_id = message.chat?.id ?? message.from?.id ?? null;\n\n  let search_keyword = text;\n  let search_location = '';\n\n  // Match patterns like \"<keyword> in/near/at <location>\" (case-insensitive)\n  const match = text.match(/^(.*?)\\s+(?:in|near|at|around)\\s+(.+)$/i);\n  if (match) {\n    search_keyword = match[1].trim();\n    search_location = match[2].trim();\n  }\n\n  return {\n    json: {\n      search_keyword,\n      search_location,\n      requester_chat_id,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        -32
+      ],
+      "id": "bd46040b-3613-40b6-88b1-23cf184347b3",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/harvestapi~linkedin-profile-search/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({searchQuery:$json.search_keyword,locations:[$json.search_location],profileScraperMode:'Full + email search', startPage:1,takePages:1}) }}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        -128
+      ],
+      "id": "f787e621-d1c8-44f8-b642-65f3c1e91dc8",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.requester_chat_id }}",
+        "text": "=Searching Linkedin for  {{ $json.search_keyword }} in {{ $json.search_location }}\nWait for while ",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        64
+      ],
+      "id": "55f54161-01f1-46e2-9a8d-7a6af9d074e5",
+      "name": "Send a text message",
+      "webhookId": "7d0249a9-44d1-4d9c-bef9-95c173ba6456",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "jZFakZLs9bGctRy6",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-11T07:40:20.813Z",
+      "updatedAt": "2026-12-11T07:40:20.813Z"
+    }
+  ],
+  "activeVersion": null
+}
