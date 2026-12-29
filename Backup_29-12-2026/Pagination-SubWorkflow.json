@@ -1,0 +1,587 @@
+{
+  "id": "fscopV2gF9nq0mao",
+  "name": "Pagination-SubWorkflow",
+  "active": true,
+  "activeVersionId": "ac9841d4-12f9-4aa7-b8af-ad36ac3b7c1c",
+  "createdAt": "2026-12-17T14:58:17.980Z",
+  "updatedAt": "2026-12-22T10:05:20.203Z",
+  "isArchived": false,
+  "versionId": "ac9841d4-12f9-4aa7-b8af-ad36ac3b7c1c",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "products",
+              "type": "array"
+            },
+            {
+              "name": "skip",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        -192
+      ],
+      "id": "ea98710c-7d88-45a7-9862-16913cfb1d99",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        128,
+        -96
+      ],
+      "id": "22d7a886-7fea-4b16-8572-783cdc60866f",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst items = $input.first().json\nreturn items\n// const new_items = []\n// for (const item of products){\n//   new_items.push(\n//     { \"json\":{\"id\":item.id,\n//               \"title\":item.title,\n//               \"category\":item.category,\n//               \"rating\":item.rating,\n//               \"price\":item.price,\n//               \"stock\":item.stock,\n//               \"discountPercentage\":item.discountPercentage,\n//               \"tags\":Array.isArray(item.tags) && item.tags.length > 0 ? item.tags.join(\", \") : \"\"\n//              }\n//     }\n//   )\n// }\n// return new_items"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        368,
+        -48
+      ],
+      "id": "793b846b-deb0-47a1-8843-1c3c23b53b13",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst products = $input.first().json.products\nconst skip = $input.first().json.skip\nreturn {\"products\":products,\"skip\":skip}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -272,
+        -192
+      ],
+      "id": "0a6cbe0b-feb1-44f7-a43e-f3d9bb912432",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nreturn $input.first().json.products"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        -192
+      ],
+      "id": "d66d6e46-f880-4ec5-9dca-eff34d28e3c6",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19Sl_gsgvOyPzSp6pyjJ0V6VaflpL-GrOHw7DpRcVq54",
+          "mode": "list",
+          "cachedResultName": "MyProducts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19Sl_gsgvOyPzSp6pyjJ0V6VaflpL-GrOHw7DpRcVq54/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "=Sheet{{ $('When Executed by Another Workflow').item.json.skip/20 +1 }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "title": "={{ $json.title }}",
+            "price": "={{ $json.price }}",
+            "stock": "={{ $json.stock }}",
+            "discountPercentage": "={{ $json.discountPercentage }}",
+            "category": "={{ $json.category }}",
+            "tags": "={{ Array.isArray($json.tags) && $json.tags.length > 0 ? $json.tags.join(\", \") : \"\" }}",
+            "rating": "={{ $json.rating }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "displayName": "price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "discountPercentage",
+              "displayName": "discountPercentage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stock",
+              "displayName": "stock",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tags",
+              "displayName": "tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rating",
+              "displayName": "rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -80
+      ],
+      "id": "55c91637-6d2e-44df-8e82-05c0d667c44d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "fscopV2gF9nq0mao",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-17T14:58:18.006Z",
+      "updatedAt": "2026-12-17T14:58:18.006Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "ac9841d4-12f9-4aa7-b8af-ad36ac3b7c1c",
+    "workflowId": "fscopV2gF9nq0mao",
+    "nodes": [
+      {
+        "parameters": {
+          "workflowInputs": {
+            "values": [
+              {
+                "name": "products",
+                "type": "array"
+              },
+              {
+                "name": "skip",
+                "type": "number"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          -480,
+          -192
+        ],
+        "id": "ea98710c-7d88-45a7-9862-16913cfb1d99",
+        "name": "When Executed by Another Workflow"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3,
+        "position": [
+          128,
+          -96
+        ],
+        "id": "22d7a886-7fea-4b16-8572-783cdc60866f",
+        "name": "Loop Over Items"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst items = $input.first().json\nreturn items\n// const new_items = []\n// for (const item of products){\n//   new_items.push(\n//     { \"json\":{\"id\":item.id,\n//               \"title\":item.title,\n//               \"category\":item.category,\n//               \"rating\":item.rating,\n//               \"price\":item.price,\n//               \"stock\":item.stock,\n//               \"discountPercentage\":item.discountPercentage,\n//               \"tags\":Array.isArray(item.tags) && item.tags.length > 0 ? item.tags.join(\", \") : \"\"\n//              }\n//     }\n//   )\n// }\n// return new_items"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          368,
+          -48
+        ],
+        "id": "793b846b-deb0-47a1-8843-1c3c23b53b13",
+        "name": "Code in JavaScript"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst products = $input.first().json.products\nconst skip = $input.first().json.skip\nreturn {\"products\":products,\"skip\":skip}"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -272,
+          -192
+        ],
+        "id": "0a6cbe0b-feb1-44f7-a43e-f3d9bb912432",
+        "name": "Code in JavaScript1"
+      },
+      {
+        "parameters": {
+          "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nreturn $input.first().json.products"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -96,
+          -192
+        ],
+        "id": "d66d6e46-f880-4ec5-9dca-eff34d28e3c6",
+        "name": "Code in JavaScript2"
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19Sl_gsgvOyPzSp6pyjJ0V6VaflpL-GrOHw7DpRcVq54",
+            "mode": "list",
+            "cachedResultName": "MyProducts",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19Sl_gsgvOyPzSp6pyjJ0V6VaflpL-GrOHw7DpRcVq54/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "=Sheet{{ $('When Executed by Another Workflow').item.json.skip/20 +1 }}",
+            "mode": "name"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $json.id }}",
+              "title": "={{ $json.title }}",
+              "price": "={{ $json.price }}",
+              "stock": "={{ $json.stock }}",
+              "discountPercentage": "={{ $json.discountPercentage }}",
+              "category": "={{ $json.category }}",
+              "tags": "={{ Array.isArray($json.tags) && $json.tags.length > 0 ? $json.tags.join(\", \") : \"\" }}",
+              "rating": "={{ $json.rating }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "title",
+                "displayName": "title",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "category",
+                "displayName": "category",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "price",
+                "displayName": "price",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "discountPercentage",
+                "displayName": "discountPercentage",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "stock",
+                "displayName": "stock",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "tags",
+                "displayName": "tags",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "rating",
+                "displayName": "rating",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          640,
+          -80
+        ],
+        "id": "55c91637-6d2e-44df-8e82-05c0d667c44d",
+        "name": "Append row in sheet",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "p9fiZeD9vcHrFbv5",
+            "name": "Google Sheets account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Code in JavaScript1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Loop Over Items": {
+        "main": [
+          [],
+          [
+            {
+              "node": "Code in JavaScript",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript": {
+        "main": [
+          [
+            {
+              "node": "Append row in sheet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript1": {
+        "main": [
+          [
+            {
+              "node": "Code in JavaScript2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript2": {
+        "main": [
+          [
+            {
+              "node": "Loop Over Items",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Append row in sheet": {
+        "main": [
+          [
+            {
+              "node": "Loop Over Items",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kumar basant.kumar.bui.22@gmail.com",
+    "name": "Version ac9841d4",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-22T10:05:20.220Z",
+    "updatedAt": "2026-12-22T10:08:28.000Z"
+  }
+}
