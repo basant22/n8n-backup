@@ -1,0 +1,294 @@
+{
+  "id": "SFov6ILBJvMCGIDI",
+  "name": "Appointement_scheduler",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-04T15:20:16.837Z",
+  "updatedAt": "2026-12-05T11:14:52.641Z",
+  "isArchived": false,
+  "versionId": "a536108c-fd5e-47ba-a0a3-0b32b4a515da",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -432,
+        -64
+      ],
+      "id": "fbac590f-ff24-4999-a47b-bc6988739d3d",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "=Please evaluate the following email and determine if it is for scheduling for meeting or call:\nSubject: {{ $json.Subject }}\nSnippet: {{ $json.snippet }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "is_appointment",
+              "description": "email is requesting appointement"
+            }
+          ]
+        },
+        "options": {
+          "fallback": "discard"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -64
+      ],
+      "id": "c7b44855-149a-4414-afa8-aaf9853935f4",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        80
+      ],
+      "id": "e2faa4f9-7aa0-4338-974b-31a713d9902a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Sender:{{ $('Gmail Trigger').item.json.From }}\nSubject:{{ $('Gmail Trigger').item.json.Subject }}\nEmail Text:{{ $('Gmail Trigger').item.json.snippet }}\n",
+        "options": {
+          "systemMessage": "=You are an email scheduling assistant. Based on received email check my availability using calendar tool and propose an appropriate response.\nAim to get specific time, rather than just a day. When checking my availability, make sure that there's is enough time in between meetings.\nIf I am not available always propose a new time based on my availability, When proposing a new time always leave 15 minuets buffer from  previous meeting .\nTo day date and time: {{ $now.toISO() }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        96,
+        -64
+      ],
+      "id": "e3cdf45c-7d03-4552-96af-5e89170d9e1b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -48,
+        144
+      ],
+      "id": "a729daaa-ab35-4025-b5df-c875fa708e36",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').first().json.id}}",
+        "message": "={{ $json.output  }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        -64
+      ],
+      "id": "e6d73542-907d-48ca-89a4-3fb32b90fe47",
+      "name": "Reply to a message",
+      "webhookId": "ccc912df-94e2-4525-9f27-db5a0c91b12f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "basant.kumar.bui.22@gmail.com",
+          "mode": "list",
+          "cachedResultName": "basant.kumar.bui.22@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        144
+      ],
+      "id": "84f4a886-f352-41ff-bd39-5587ad08831c",
+      "name": "calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "aOVe5eNvaWpUXy2Y",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        176
+      ],
+      "id": "0cd69b85-9466-4757-9053-5d237c1681b2",
+      "name": "Mark a message as read",
+      "webhookId": "99b1563a-a13d-43f4-a0b6-14aec3ceba7e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "SFov6ILBJvMCGIDI",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-04T15:20:16.846Z",
+      "updatedAt": "2026-12-04T15:20:16.846Z"
+    }
+  ],
+  "activeVersion": null
+}
