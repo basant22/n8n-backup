@@ -1,0 +1,487 @@
+{
+  "id": "MFxMOPPlLWm0X6uW",
+  "name": "Uniq-data",
+  "active": true,
+  "activeVersionId": "f4f0033d-56a2-4938-9214-4ad666ab74ae",
+  "createdAt": "2026-12-23T07:00:44.716Z",
+  "updatedAt": "2026-12-23T07:53:23.148Z",
+  "isArchived": false,
+  "versionId": "f4f0033d-56a2-4938-9214-4ad666ab74ae",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        48,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw",
+          "mode": "list",
+          "cachedResultName": "AllUsers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        224
+      ],
+      "id": "f3d6b12f-4b78-497d-b2b4-af5298e340ae",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const seenIds = new Set();\nconst uniqueItems = [];\n\nfor (const item of $input.all()) {\n  const id = item.json.id;\n\n  if (id === undefined || id === null) {\n    continue; // skip empty rows\n  }\n\n  const key = String(id).trim();\n  if (!seenIds.has(key)) {\n    seenIds.add(key);\n    uniqueItems.push(item);\n  }\n}\n\nreturn uniqueItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        224
+      ],
+      "id": "dffdee74-30d9-42a2-bb0c-655175a90dba",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        688,
+        224
+      ],
+      "id": "fbe1c9cb-ddd6-4fae-8f11-59b7e1dc2b59",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28",
+          "mode": "list",
+          "cachedResultName": "MyUsers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "created_at": "={{ $json.created_at }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        288
+      ],
+      "id": "2837b523-9ac3-4aee-b59a-53ec5a0edb58",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "MFxMOPPlLWm0X6uW",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-23T07:00:44.747Z",
+      "updatedAt": "2026-12-23T07:00:44.747Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "f4f0033d-56a2-4938-9214-4ad666ab74ae",
+    "workflowId": "MFxMOPPlLWm0X6uW",
+    "nodes": [
+      {
+        "parameters": {
+          "inputSource": "passthrough"
+        },
+        "id": "c055762a-8fe7-4141-a639-df2372f30060",
+        "typeVersion": 1.1,
+        "name": "When Executed by Another Workflow",
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "position": [
+          48,
+          224
+        ]
+      },
+      {
+        "parameters": {
+          "documentId": {
+            "__rl": true,
+            "value": "1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw",
+            "mode": "list",
+            "cachedResultName": "AllUsers",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1JNm_CRTcuV7HsT6o0iTFUg_U3l239ZWa32Vsx8HlMJw/edit#gid=0"
+          },
+          "filtersUI": {
+            "values": []
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          240,
+          224
+        ],
+        "id": "f3d6b12f-4b78-497d-b2b4-af5298e340ae",
+        "name": "Get row(s) in sheet",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "p9fiZeD9vcHrFbv5",
+            "name": "Google Sheets account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const seenIds = new Set();\nconst uniqueItems = [];\n\nfor (const item of $input.all()) {\n  const id = item.json.id;\n\n  if (id === undefined || id === null) {\n    continue; // skip empty rows\n  }\n\n  const key = String(id).trim();\n  if (!seenIds.has(key)) {\n    seenIds.add(key);\n    uniqueItems.push(item);\n  }\n}\n\nreturn uniqueItems;"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          464,
+          224
+        ],
+        "id": "dffdee74-30d9-42a2-bb0c-655175a90dba",
+        "name": "Code in JavaScript"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3,
+        "position": [
+          688,
+          224
+        ],
+        "id": "fbe1c9cb-ddd6-4fae-8f11-59b7e1dc2b59",
+        "name": "Loop Over Items"
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28",
+            "mode": "list",
+            "cachedResultName": "MyUsers",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsIjRIWqoYgXtbSBO9TUoZnLYZ6D3G4HhVPWpzY4-28/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "id": "={{ $json.id }}",
+              "name": "={{ $json.name }}",
+              "email": "={{ $json.email }}",
+              "created_at": "={{ $json.created_at }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "name",
+                "displayName": "name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "email",
+                "displayName": "email",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "created_at",
+                "displayName": "created_at",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          880,
+          288
+        ],
+        "id": "2837b523-9ac3-4aee-b59a-53ec5a0edb58",
+        "name": "Append row in sheet",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "p9fiZeD9vcHrFbv5",
+            "name": "Google Sheets account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Get row(s) in sheet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get row(s) in sheet": {
+        "main": [
+          [
+            {
+              "node": "Code in JavaScript",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript": {
+        "main": [
+          [
+            {
+              "node": "Loop Over Items",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Loop Over Items": {
+        "main": [
+          [],
+          [
+            {
+              "node": "Append row in sheet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Append row in sheet": {
+        "main": [
+          [
+            {
+              "node": "Loop Over Items",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kumar basant.kumar.bui.22@gmail.com",
+    "name": "Version f4f0033d",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-23T07:53:23.191Z",
+    "updatedAt": "2026-12-23T07:54:11.000Z"
+  }
+}
