@@ -1,0 +1,418 @@
+{
+  "id": "s5r2N1EmydrqgXX4",
+  "name": "AirTable",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-11-23T17:32:24.143Z",
+  "updatedAt": "2026-11-23T18:39:19.069Z",
+  "isArchived": false,
+  "versionId": "eb812f43-6fc4-4e75-8e25-339e7b93bb7e",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "User Information",
+        "formDescription": "Fill Your Details Here.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "DOB",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -192,
+        -32
+      ],
+      "id": "451e6c8c-a3e7-4052-8dcb-91dd93bac96e",
+      "name": "On form submission",
+      "webhookId": "8672299e-a4ab-41c8-9226-fc254db38616"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appMMVIy2McBEkuJM",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appMMVIy2McBEkuJM"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblO1Tje6fqL2BzTB",
+          "mode": "list",
+          "cachedResultName": "Contacts",
+          "cachedResultUrl": "https://airtable.com/appMMVIy2McBEkuJM/tblO1Tje6fqL2BzTB"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "={{ $json['First Name'] }}",
+            "Last Name": "={{ $json['Last Name'] }}",
+            "DOB": "={{ $json.DOB }}",
+            "Email": "={{ $json.Email }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "DOB",
+              "displayName": "DOB",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        80
+      ],
+      "id": "91a4d986-558c-4040-8561-6b5b576044b2",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ec4sNUb01rKPElNx",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM",
+          "mode": "list",
+          "cachedResultName": "N8n1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1981355127,
+          "mode": "list",
+          "cachedResultName": "Contacts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit#gid=1981355127"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "DOB",
+              "displayName": "DOB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -176
+      ],
+      "id": "d9dd0669-6e8d-45fd-9355-b66b0dfbe542",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.fields.Email }}",
+        "subject": "No Reply ",
+        "message": "=Hi {{ $json.fields['First Name'] }},  Thanks for reaching out to me. We have received your message regarding [Topic/Subject] and logged it under reference #[Ticket ID].  Our support team typically replies within [Timeframe, e.g., 24 business hours] during [Business Hours, e.g., Monday–Friday, 9:00 AM–6:00 PM IST]. If you have additional details or screenshots to share, simply reply to this email.  Best regards, ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        80
+      ],
+      "id": "58d65e36-1a2f-4565-94c9-e4a41b55d80b",
+      "name": "Send a message",
+      "webhookId": "68f88014-d062-40a5-ac04-5a4d5fb20a19",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM",
+          "mode": "list",
+          "cachedResultName": "N8n1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 872583670,
+          "mode": "list",
+          "cachedResultName": "MailStatus",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit#gid=872583670"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Create a record').item.json.fields.Email }}",
+            "Email Sent Status": "YES"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Sent Status",
+              "displayName": "Email Sent Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        528,
+        80
+      ],
+      "id": "f8967d7a-77d9-4acd-b216-3545cc0c6bfb",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "First Name": "Kumar",
+          "Last Name": "Basant",
+          "DOB": "2026-11-11",
+          "Email": "basant.kumar.bui.22@gmail.com",
+          "submittedAt": "2026-11-23T12:40:31.769-05:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "s5r2N1EmydrqgXX4",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-11-23T17:32:24.253Z",
+      "updatedAt": "2026-11-23T17:32:24.253Z"
+    }
+  ],
+  "activeVersion": null
+}
