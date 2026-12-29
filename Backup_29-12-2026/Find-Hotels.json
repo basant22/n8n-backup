@@ -1,0 +1,408 @@
+{
+  "id": "UZQeT2VVGSNXGEFb",
+  "name": "Find-Hotels",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-10T06:04:33.650Z",
+  "updatedAt": "2026-12-10T17:34:35.812Z",
+  "isArchived": false,
+  "versionId": "9902c6a7-0134-490a-8f46-a82ce7422c50",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d9745fb3-cc67-4860-939a-e7b164577b91",
+      "name": "Telegram Trigger",
+      "webhookId": "8fa9edec-f840-4919-9e21-429ef12610b6",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://places.googleapis.com/v1/places:searchText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Goog-Api-Key",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            },
+            {
+              "name": "X-Goog-FieldMask",
+              "value": "places.displayName,places.formattedAddress,places.priceLevel"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "textQuery",
+              "value": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8695266c-2e46-459a-a83b-5b2a5969a32f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst items = $input.all();\nconst places = items[0]?.json?.places ?? [];\n\nreturn places.map((place) => ({\n  json: {\n    address: place.formattedAddress ?? '',\n    priceLevel: place.priceLevel ?? '',\n    displayName: place.displayName?.text ?? ''\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "2c1007e2-11b5-49ec-8dfa-6a7a65cb9ea6",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM",
+          "mode": "list",
+          "cachedResultName": "N8n1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1753458839,
+          "mode": "list",
+          "cachedResultName": "restaurents",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit#gid=1753458839"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "displayName"
+          ],
+          "schema": [
+            {
+              "id": "address",
+              "displayName": "address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priceLevel",
+              "displayName": "priceLevel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "displayName",
+              "displayName": "displayName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "75dec7a6-bb45-4f76-bb14-54a44bbf69a2",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "Telegram Trigger": [
+      {
+        "json": {
+          "update_id": 359072264,
+          "message": {
+            "message_id": 40,
+            "from": {
+              "id": 6173703247,
+              "is_bot": false,
+              "first_name": "Basant",
+              "language_code": "en"
+            },
+            "chat": {
+              "id": 6173703247,
+              "first_name": "Basant",
+              "type": "private"
+            },
+            "date": 1796884603,
+            "text": "Find restaurants in grater Noida west"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "HTTP Request": [
+      {
+        "json": {
+          "places": [
+            {
+              "formattedAddress": "TF308 third floor, biz park, NIRALA ESTATE, Greater Noida W Rd, Tech Zone IV, Patwari, Greater Noida, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+              "displayName": {
+                "text": "Da’MIVAAN",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "5th Floor, Galaxy Blue Sapphire Plaza, Greater Noida West, Haibatpur, Sector 4, Noida, Ghaziabad, Uttar Pradesh 201016, India",
+              "displayName": {
+                "text": "The Grill House",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Galaxy Blue Sapphire Plaza, Greater Noida W Rd, Haibatpur, Sector 4, Ghaziabad, Uttar Pradesh 201016, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "Kake Di Hatti Greater Noida West",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Unit 15, Golden I, Plot No 11, Greater Noida W Rd, opp. D Mart, Tech Zone IV, Amrapali Leisure Valley, Greater Noida, Uttar Pradesh 201318, India",
+              "displayName": {
+                "text": "The Establishment - Clubhouse & Kitchen",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "16th Floor, Wynnd Hotels, Galaxy Diamond Plaza, near, Greater Noida W Rd, Haibatpur, Mall, Greater Noida, Uttar Pradesh 201016, India",
+              "displayName": {
+                "text": "16th Affair A Rooftop Club and Kitchen",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "5th Floor, Galaxy Blue Sapphire Plaza, Greater Noida W Rd, Haibatpur, Sector 4, Ghaziabad, Uttar Pradesh 201310, India",
+              "displayName": {
+                "text": "CARNIVALE Noida",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Flam &Flavour, Restro, cafe Krishna Apra Park Plaza, near Bikanerwala, Alpha-II Commercial Belt, Block F, Sector Alpha II, Greater Noida, Uttar Pradesh 201310, India",
+              "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+              "displayName": {
+                "text": "FLAME & FLAVORS RESTRO CAFE LLP",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "4th floor, Galaxy Blue Sapphire Plaza, Haibatpur, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016, India",
+              "displayName": {
+                "text": "Namaste Punjab - Gr Noida West",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "2nd Floor, FGJ2+C26 GM Mall, Jagat Farm, Block E, Chandila, Gamma 1, Greater Noida, Uttar Pradesh 201310, India",
+              "displayName": {
+                "text": "D' Wood Cafe",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Jagat Pramukh Market, Greater Noida W Rd, behind STELLAR JEEVAN, Sector 1, Apartment, Bisrakh Jalalpur, Noida, Bisrakh Jalalpur, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "YAANA KITCHEN (A family Rooftop Restaurant)",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Shop No, SF-14, Sun Twilight Market, SF-10A, Block B, Jaypee Greens, Greater Noida, Brahmpur Rajraula Urf Nawada, Uttar Pradesh 201315, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "Aachari Spooon Restaurant | restaurant in greater noida",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "R3, Knowledge Park II, Greater Noida, Uttar Pradesh 201310, India",
+              "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+              "displayName": {
+                "text": "Appetito Club",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Nambardar Plaza, chowk, Greater Noida W Rd, Sector 1, Bisrakh Jalalpur, Noida, Greater Noida, Uttar Pradesh 201318, India",
+              "displayName": {
+                "text": "The SparQ",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "2nd Floor, I-Thum Galleria, Shop 2-16, Alpha-II Commercial Belt, Block I, Sector Alpha II, Greater Noida, Brahmpur Rajraula Urf Nawada, Uttar Pradesh 201310, India",
+              "displayName": {
+                "text": "The Yellow Chilli - Greater Noida",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "1st floor Shop No. 26-29, Chaupal Restaurant, KB Plaza, Eros sampornam Road, Sector 2, Patwari, Greater Noida, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "Chaupal - Pure Veg Village Theme Restaurant",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Prasandi Market, Block F, Gamma 1, Greater Noida, Uttar Pradesh 201310, India",
+              "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+              "displayName": {
+                "text": "Dine House",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "La Galleria Commercial Complex, Greater Noida W Rd, near 1 Murti Chowk, Tech Zone IV, Amrapali Dream Valley, Ithaira, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "EFC Cafe & Family Restaurant",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "Gyanendra, Jeevan Complex, Walking Street, Sector 1, Aimnabad, Bisrakh Jalalpur, Greater Noida, Bisrakh Jalalpur, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_EXPENSIVE",
+              "displayName": {
+                "text": "Kaala Namak - Restaurant",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "SHOP NO 23,24 NAMBARDAR PLAZA, SECTOR 1, GREATER NOIDA WEST, DADRI TEHSIL -2, Sector 1, Bisrakh Jalalpur, Greater Noida, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "Hamara Pattal Veg & Non-veg Restaurant",
+                "languageCode": "en"
+              }
+            },
+            {
+              "formattedAddress": "murti golchakkar, Amrapali Leisure Valley, Greater Noida, Uttar Pradesh 201318, India",
+              "priceLevel": "PRICE_LEVEL_MODERATE",
+              "displayName": {
+                "text": "The Rangla Punjab Family Restaurant",
+                "languageCode": "en"
+              }
+            }
+          ]
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "UZQeT2VVGSNXGEFb",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-10T06:04:33.670Z",
+      "updatedAt": "2026-12-10T06:04:33.670Z"
+    }
+  ],
+  "activeVersion": null
+}
