@@ -1,0 +1,134 @@
+{
+  "id": "ueibiU8kN7xDDoyz",
+  "name": "A",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-04T14:50:54.869Z",
+  "updatedAt": "2026-12-04T14:56:29.768Z",
+  "isArchived": false,
+  "versionId": "1a0e6a00-3a12-4a7f-a4aa-5d7df4e94c6e",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -48
+      ],
+      "id": "6b1fb63c-9087-4f09-8546-c955838ab6c9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b6a354d8-ab66-44bb-b939-1925f95028b8",
+              "name": "name",
+              "value": "Basant",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -80,
+        -48
+      ],
+      "id": "8d04a808-416a-4a91-be0b-7e8629271384",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "Q5HkPkXtgoRSezZr",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/Q5HkPkXtgoRSezZr",
+          "cachedResultName": "B"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        144,
+        -48
+      ],
+      "id": "a285a7a7-a627-44ca-9ff6-1bdd8ed83f01",
+      "name": "Call 'B'"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Call 'B'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "ueibiU8kN7xDDoyz",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-04T14:50:54.886Z",
+      "updatedAt": "2026-12-04T14:50:54.886Z"
+    }
+  ],
+  "activeVersion": null
+}
