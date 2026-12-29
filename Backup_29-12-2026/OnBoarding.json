@@ -1,0 +1,519 @@
+{
+  "id": "ENwKOv9l1LW9sgKT",
+  "name": "OnBoarding",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-10T17:42:00.033Z",
+  "updatedAt": "2026-12-11T07:20:59.812Z",
+  "isArchived": false,
+  "versionId": "9a705aa6-c081-4eca-9d06-722bcab18e8f",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "13923f20-8d3c-492c-aaa8-df88a6dc644e",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -1056,
+        0
+      ],
+      "id": "a31104d4-b941-4e1c-8b63-2c7b13dbcd2e",
+      "name": "Webhook",
+      "webhookId": "13923f20-8d3c-492c-aaa8-df88a6dc644e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "215c39ff-e127-40e3-b33a-9601e3564b15",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a6903997-d6ba-4e27-9099-528522b31a70",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "312d359b-fc7a-4f48-bcbe-9370276a44ef",
+              "name": "phone",
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "902f7a79-bd59-470c-ba1a-e92d0c46cce9",
+              "name": "project_type",
+              "value": "={{ $json.body.project_type }}",
+              "type": "string"
+            },
+            {
+              "id": "8fd47089-a41a-4d19-82af-2645bef52029",
+              "name": "startDate",
+              "value": "={{ DateTime.now().plus(3,'days').format('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "2ed199b5-0dab-4cf0-8ad3-e9ac8e83d35a",
+              "name": "folderName",
+              "value": "={{ $json.body.name + \"_\" + $now.plus(3,'days').format('yyyyMMdd') }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -848,
+        0
+      ],
+      "id": "bbc51f38-6885-4c44-a609-7eeafcacb112",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hrVCWf2geKmbAffSVZaHeoF1CV3hVWBFR3O13a7iOb8",
+          "mode": "list",
+          "cachedResultName": "Client Onboarding",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hrVCWf2geKmbAffSVZaHeoF1CV3hVWBFR3O13a7iOb8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hrVCWf2geKmbAffSVZaHeoF1CV3hVWBFR3O13a7iOb8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Phone": "={{ $json.phone }}",
+            "Project Type": "={{ $json.project_type }}",
+            "StartDate": "={{ $now.format('yyyy-MM-dd hh:mm') }}",
+            "FolderName": "={{ $json.folderName }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Project Type",
+              "displayName": "Project Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "StartDate",
+              "displayName": "StartDate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FolderName",
+              "displayName": "FolderName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -624,
+        0
+      ],
+      "id": "3247aa76-b62e-4bf9-8a24-8136d2d45b51",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $json.folderName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1056,
+        208
+      ],
+      "id": "8f90131f-0513-4663-9fc4-c2669dd82329",
+      "name": "Create folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "EnWzblwGbxueVTVX",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const folderId = $input.first().json.id\n\nreturn[\n  {json:{name:'Contracts',parents:folderId}},\n   {json:{name:'Deliveryable',parents:folderId}},\n   {json:{name:'Communication',parents:folderId}}\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -864,
+        208
+      ],
+      "id": "18da3414-a969-4e25-8c64-1b90b966f840",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $json.name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1T8x026YCQCXIrOYHkbmJbV2D5wfT_I-Z"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -704,
+        208
+      ],
+      "id": "fb336918-9d2f-4e69-8b6c-43b63ef3f056",
+      "name": "Create folder1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "EnWzblwGbxueVTVX",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nreturn[ {json:$(\"Edit Fields\").first().json}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -544,
+        208
+      ],
+      "id": "05f9bd80-fefc-4d7f-92b9-1fd10abb2cca",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "basant.kumar.bui.22@gmail.com",
+          "mode": "list",
+          "cachedResultName": "basant.kumar.bui.22@gmail.com"
+        },
+        "start": "={{ $('Edit Fields').item.json.startDate }}T10:00:00",
+        "end": "={{ $('Edit Fields').item.json.startDate }}T11:00:00",
+        "additionalFields": {
+          "attendees": [
+            "={{ $json.email }}"
+          ],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "description": "Client Onboarding Kick Off Meeting",
+          "summary": "=Kickoff -  {{ $json.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        208
+      ],
+      "id": "28589bb7-8cb1-4bdf-8baa-eea36c948c70",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "aOVe5eNvaWpUXy2Y",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6173703247",
+        "text": "=🚀 New Onboarding Summary\n👤 Name: {{ $('Edit Fields').item.json.name }} \n📧 Email: {{ $('Edit Fields').item.json.email }} \n📞 Phone No: {{ $('Edit Fields').item.json.phone }} \n    Project Type:{{ $('Edit Fields').item.json.project_type }}\n📅 Kickoff Meeting:  {{ $('Edit Fields').item.json.startDate }} \n🔗 Calendar Link:{{ $('Edit Fields').item.json.startDate }} - {{  \"Kickoff meeting Link-\" + $('Create an event').item.json.hangoutLink }}\n📁 <b>Folder Created:Yes",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        96
+      ],
+      "id": "81d64588-6b98-44fc-8de8-dc0c76bbb07d",
+      "name": "Send a text message",
+      "webhookId": "d940d87d-8807-4b1e-8319-999f2c9403b0",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript1').item.json.email }}",
+        "subject": "=Onboarding Summary & Kickoff Meeting - {{ $('Edit Fields').item.json.name }}",
+        "emailType": "text",
+        "message": "=Hi {{ $('Edit Fields').item.json.name }},\nWelcome aboard! Here is your onboarding summary along with your kickoff meeting details: \nName: {{ $('Edit Fields').item.json.name }}\nEmail: {{ $('Edit Fields').item.json.email }} \nPhone No: {{ $('Edit Fields').item.json.phone }} \nProject Type: {{ $('Edit Fields').item.json.project_type }}\nKickoff Meeting: {{ $('Edit Fields').item.json.startDate }}\nCalendar / Meeting Link: {{ $('Create an event').item.json.hangoutLink }}\nFolder Created: Yes \nPlease let us know if you have any questions ahead of our kickoff meeting. \n\nBest regards, \nProject Team\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -240,
+        256
+      ],
+      "id": "3abc170d-62f3-427b-93da-7de443598b1a",
+      "name": "Send a message",
+      "webhookId": "306df4dc-2c33-4b82-916b-bb88b53210be",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Create folder1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "germless-decade-rerun.ngrok-free.dev",
+            "user-agent": "PostmanRuntime/2.19.0",
+            "content-length": "138",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br",
+            "content-type": "application/json",
+            "postman-token": "010878b2-6e85-4794-b7d0-fa9ae3dc22fa",
+            "x-forwarded-for": "2405:201:403a:30e9:44ca:d4d3:474:819a",
+            "x-forwarded-host": "germless-decade-rerun.ngrok-free.dev",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "name": "Basant",
+            "email": "basant.kumar.bui.22@gmail.com",
+            "phone": "7503103938",
+            "project_type": "Automation Setup"
+          },
+          "webhookUrl": "https://germless-decade-rerun.ngrok-free.dev/webhook-test/13923f20-8d3c-492c-aaa8-df88a6dc644e",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Edit Fields": [
+      {
+        "json": {
+          "name": "Basant",
+          "email": "basant.kumar.bui.22@gmail.com",
+          "phone": "7503103938",
+          "project_type": "Automation Setup",
+          "startDate": "2026-12-13",
+          "folderName": "Basant_20261213 "
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "ENwKOv9l1LW9sgKT",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-10T17:42:00.078Z",
+      "updatedAt": "2026-12-10T17:42:00.078Z"
+    }
+  ],
+  "activeVersion": null
+}
