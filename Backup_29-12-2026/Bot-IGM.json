@@ -1,0 +1,74 @@
+{
+  "id": "JxtOoH6ac94q44hF",
+  "name": "Bot-IGM",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-09T14:06:06.589Z",
+  "updatedAt": "2026-12-09T14:20:05.562Z",
+  "isArchived": false,
+  "versionId": "a7350bd4-c814-4e6e-b263-cb05725e577d",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "fe8c11ea-f40a-40ec-af6b-637a2af986f1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5edd7dde-531e-4dd2-8abd-c61ce78b10d2",
+      "name": "Webhook",
+      "webhookId": "fe8c11ea-f40a-40ec-af6b-637a2af986f1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f2929ace-1b30-4d7b-b08b-800c991f413f",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "JxtOoH6ac94q44hF",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-09T14:06:06.630Z",
+      "updatedAt": "2026-12-09T14:06:06.630Z"
+    }
+  ],
+  "activeVersion": null
+}
