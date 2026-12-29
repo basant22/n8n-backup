@@ -1,0 +1,166 @@
+{
+  "id": "BiwhsecSf5RTuf1r",
+  "name": "MCP Client-Rag",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-10T11:59:53.193Z",
+  "updatedAt": "2026-12-13T14:51:30.287Z",
+  "isArchived": false,
+  "versionId": "57f0b9e6-f97e-4759-8f7a-5678f05a6938",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        16
+      ],
+      "id": "7f786ff5-3a91-4c54-9dc8-246cae2ec1d6",
+      "name": "When chat message received",
+      "webhookId": "d4876fea-1a4e-43e3-8785-a6d9094390bc"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant, you have to use connected tool only to answer user's question."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "ed6be801-4244-4de0-a8f4-85ef6dadc075",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        160
+      ],
+      "id": "e7c6ef0f-37d0-46c8-bfff-d20ff761dae8",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://germless-decade-rerun.ngrok-free.dev/mcp/82b596d3-b532-4e80-82ee-67be46d9f88f",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        176
+      ],
+      "id": "6029b4a8-93ef-478c-988c-f96ac114a4d1",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        256
+      ],
+      "id": "88bfe3ec-828e-408c-a152-46e479e2b730",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "2enQpZqGV4GFVEnV",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "BiwhsecSf5RTuf1r",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-10T11:59:53.231Z",
+      "updatedAt": "2026-12-10T11:59:53.231Z"
+    }
+  ],
+  "activeVersion": null
+}
