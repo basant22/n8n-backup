@@ -1,0 +1,295 @@
+{
+  "id": "LvBRpBWS4Ux5PUSj",
+  "name": "Gmail_AutoEmail_draft",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-08T18:32:01.327Z",
+  "updatedAt": "2026-12-09T11:26:09.723Z",
+  "isArchived": false,
+  "versionId": "74982c3c-495f-4cae-8aa4-49da36aa806e",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "readStatus": "unread"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        -48
+      ],
+      "id": "e6408f47-9512-4b8c-b07c-394e1be554a3",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b82def1e-441a-495f-a9be-3727cbbc28a9",
+              "name": "From",
+              "value": "={{ $json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "49675f06-47a4-4170-8e78-313160c44a78",
+              "name": "To",
+              "value": "={{ $json.To }}",
+              "type": "string"
+            },
+            {
+              "id": "ffc0d992-f48a-415a-bffe-a7ca7191f994",
+              "name": "Subject",
+              "value": "={{ $json.Subject }}",
+              "type": "string"
+            },
+            {
+              "id": "c3bc8da2-cae5-44e4-9822-84f49c33420b",
+              "name": "snippet",
+              "value": "={{ $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -48,
+        -48
+      ],
+      "id": "cbdb7d1b-85e7-48e5-895b-52f2b37d1e1e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=from: {{ $json.From }}\nTo:{{ $json.To }}\nSubject:{{ $json.Subject }}\nMessageBody:{{ $json.snippet }}",
+        "options": {
+          "systemMessage": "You are a You are a helpful, polite customer support assistant replying to emails on behalf of Basant.\n\nYour task is to read the incoming email metadata and snippet, understand the sender's issue or request, and draft a clear, empathetic, and professional reply.\n\n### Guidelines\n1. **Extract Context:** Identify the sender's first name from the `From` field (capitalize properly), the topic from `Subject`, and the core issue from `snippet`.\n2. **Tone & Empathy:** Acknowledge the customer's frustration or issue immediately in a warm, respectful tone without sounding robotic.\n3. **Actionable Next Steps:** Since email snippets are brief and often lack order or troubleshooting details, ask for the minimum necessary information to resolve the issue quickly (e.g., order/invoice number, product model, a brief description or photo/video of the issue, and basic troubleshooting checks like power/cable connections if applicable).\n4. **Formatting:**\n   - Start with a personalized greeting (`Hi <Sender First Name>,`).\n   - Keep paragraphs short and easy to read.\n   - Sign off as `Best regards,\\nBasant`.\n   - Do not invent policies, refund promises, or order details not present in the input.\n5. **Output Format:** Return ONLY valid JSON with no markdown code fences or extra commentary, using this exact schema:\n{\n  \"to\": \"recipient email address extracted from From\",\n  \"subject\": \"Re: <original subject>\",\n  \"body\": \"plain text email body\"\n}helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        112,
+        -48
+      ],
+      "id": "962d8a93-86bc-4ef7-8ac5-4eb35fda7de2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        112
+      ],
+      "id": "67202062-bfc3-4f38-83f0-92c67f0c3078",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => {\n  const rawOutput = item.json.output;\n  const parsed = typeof rawOutput === 'string' ? JSON.parse(rawOutput) : rawOutput;\n\n\n  return {\n    json: {\n      to: parsed.to ?? '',\n      from: parsed.from ?? '',\n      subject: parsed.subject ?? '',\n      body: parsed.body ?? ''\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        -48
+      ],
+      "id": "35987c99-e4ad-400d-b635-dc3ef1a33522",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        576,
+        -48
+      ],
+      "id": "782b60d5-8412-47c2-b3a0-48e49af30c69",
+      "name": "Send a message",
+      "webhookId": "dfdf7ed9-fdd7-413b-a5f4-600f00de3d65",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {
+    "Gmail Trigger": [
+      {
+        "json": {
+          "id": "1a25a39cc1165403",
+          "threadId": "1a25a39cc1165403",
+          "snippet": "Hi Basant I have purchased a monitor last week but it is not working, please help. Thanks Pankaj",
+          "payload": {
+            "mimeType": "multipart/alternative"
+          },
+          "sizeEstimate": 7386,
+          "historyId": "813332",
+          "internalDate": "1796810055000",
+          "labels": [
+            {
+              "id": "INBOX",
+              "name": "INBOX"
+            },
+            {
+              "id": "IMPORTANT",
+              "name": "IMPORTANT"
+            },
+            {
+              "id": "CATEGORY_PERSONAL",
+              "name": "CATEGORY_PERSONAL"
+            },
+            {
+              "id": "UNREAD",
+              "name": "UNREAD"
+            }
+          ],
+          "From": "pankaj <pankaj.bui.22@gmail.com>",
+          "Subject": "Complain",
+          "To": "\"basant.kumar.bui.22@gmail.com\" <basant.kumar.bui.22@gmail.com>"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Edit Fields": [
+      {
+        "json": {
+          "From": "pankaj <pankaj.bui.22@gmail.com>",
+          "To": "\"basant.kumar.bui.22@gmail.com\" <basant.kumar.bui.22@gmail.com>",
+          "Subject": "Complain",
+          "snippet": "Hi Basant I have purchased a monitor last week but it is not working, please help. Thanks Pankaj"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "LvBRpBWS4Ux5PUSj",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-08T18:32:01.433Z",
+      "updatedAt": "2026-12-08T18:32:01.433Z"
+    }
+  ],
+  "activeVersion": null
+}
