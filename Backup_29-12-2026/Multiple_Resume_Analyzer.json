@@ -1,0 +1,356 @@
+{
+  "id": "vkBQxoDqTfmmzFa1",
+  "name": "Multiple_Resume_Analyzer",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-12T10:07:05.650Z",
+  "updatedAt": "2026-12-12T12:32:12.741Z",
+  "isArchived": false,
+  "versionId": "5e566e5f-cb7e-4f72-bcfd-38bbc2d5d12b",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Resume Analyzer",
+        "formDescription": "Upload multiple resume(pdf format) at once and filled Job Description to get the score of each resume after comparing with JD.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upload Resume",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf"
+            },
+            {
+              "fieldLabel": "Job Description",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -656,
+        -64
+      ],
+      "id": "929a2813-9f8b-412f-9af5-960eb56d0380",
+      "name": "On form submission",
+      "webhookId": "a65204a5-8454-4b58-b55f-f4d12d0e842f"
+    },
+    {
+      "parameters": {
+        "jsCode": "const outputItems = [];\n\nfor (const item of $input.all()) {\n  const binaryData = item.binary || {};\n  const binaryKeys = Object.keys(binaryData);\n\n  for (const key of binaryKeys) {\n    outputItems.push({\n      json: {\n      size:binaryData[key].fileSize,\n       file_type:binaryData[key].fileType,\n        source_field: key,\n        file_name: binaryData[key].fileName || key,\n        job_description:$input.first().json[\"Job Description\"]\n      },\n      binary: {\n        data: binaryData[key],\n      },\n    });\n  }\n  \n}\n\nreturn outputItems;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -496,
+        -64
+      ],
+      "id": "850a8ec0-24c9-47f1-a37e-df683ab9f4fd",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "=data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        -48
+      ],
+      "id": "8b262f2a-4610-456b-a590-66ffc83d83c9",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6.1-terra",
+          "mode": "list",
+          "cachedResultName": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        128
+      ],
+      "id": "9395812e-c2cd-402a-b81e-257bb3fedbbb",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\nJob Description:\n{{ $('On form submission').item.json['Job Description'] }}\n\nCandidate Resume:\n{{ $json.text }}\nyou are a professional technical associate , Please give me the score of resume after analyse the job description and resume skills",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "you are a professional technical associate , Please give me the score of resume after analyze the job description and resume skills"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        64,
+        -48
+      ],
+      "id": "c1031cf3-3420-47b5-9f81-aa3385429b9d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -320,
+        -64
+      ],
+      "id": "1f90379f-3657-4700-ae50-a975b8f249f0",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"candidate_name\": \"Kumar Basant\",\n  \"email\": \"basant@example.com\",\n  \"phone\": \"1111111111\",\n  \"match_score\": 92,\n  \"summary\": \"Excellent technical fit with Swift 6, SwiftUI, UIKit...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        144
+      ],
+      "id": "4fa20c67-2ef9-4176-a22e-f395a882d847",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM",
+          "mode": "list",
+          "cachedResultName": "N8n1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 168319720,
+          "mode": "list",
+          "cachedResultName": "Resume_Score",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jWmv2Oyln-oaRvWJsxaHo8mzX8tIjwWq_N8Y-VhCzBM/edit#gid=168319720"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Candidate Name": "={{ $json.output.candidate_name }}",
+            "Email": "={{ $json.output.email }}",
+            "Phone Number": "={{ \"'\" + $json.output.phone }}",
+            "Tech Summary": "={{ $json.output.summary }}",
+            "Match Score": "={{ $json.output.match_score }}%"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Candidate Name",
+              "displayName": "Candidate Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Match Score",
+              "displayName": "Match Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tech Summary",
+              "displayName": "Tech Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        80
+      ],
+      "id": "86de7d85-e854-4aba-906c-a68b56dd44dc",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "p9fiZeD9vcHrFbv5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "Qc3uU59uyMQaoniI",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "vkBQxoDqTfmmzFa1",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-12T10:07:05.678Z",
+      "updatedAt": "2026-12-12T10:07:05.678Z"
+    }
+  ],
+  "activeVersion": null
+}
