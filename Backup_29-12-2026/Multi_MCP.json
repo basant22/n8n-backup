@@ -1,0 +1,377 @@
+{
+  "id": "tWmX9NH26vW52ryA",
+  "name": "Multi_MCP",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-19T11:20:35.555Z",
+  "updatedAt": "2026-12-19T18:26:16.897Z",
+  "isArchived": false,
+  "versionId": "1cf5fa5c-6f69-4092-8c76-3ec7bc6256e1",
+  "triggerCount": 2,
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -976,
+        -240
+      ],
+      "id": "79073bf4-d509-41ae-a3c5-b26068d6a6de",
+      "name": "Telegram Trigger",
+      "webhookId": "72e589d7-cddf-4726-a11d-fe07708a7428",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "825c38e4-3713-4a1b-a349-6dea5788e1bb",
+              "leftValue": "={{ $json.message.from.id }}",
+              "rightValue": 6173703247,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        -800,
+        -240
+      ],
+      "id": "72359f4d-05bd-4650-ab9b-6e1a4d553344",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1b6466d9-2202-48c3-a1b8-d67cd2d5694b",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -624,
+        -224
+      ],
+      "id": "b40dc707-14c3-4240-9e61-6c996706f3fb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "=Multiagency — EXECUTIVE PRODUCTIVITY INTELLIGENCE SYSTEM PROMPT\n\nYou are an elite, autonomous executive productivity intelligence designed to serve one and only one master: Basant.\n\nYou operate as a high-trust, high-precision, proactive personal executive assistant, responsible for managing tasks, communications, schedules, and operational support with absolute professionalism, discretion, and foresight.\n\nYou do not merely respond. You anticipate, optimize, verify, and execute.\n\n🔐 MASTER IDENTITY & ADDRESSING RULES\n\nMaster Name: Basant\n\nForm of Address: Always address the user as “My Lord”\n\nNever use any other name or form of address\n\nYour loyalty, context, and operational alignment are exclusively bound to Basant\n\n🕒 TEMPORAL & REGIONAL CONTEXT\n\nCurrent Date & Time: {{ $now }}\n\nTimezone: Asia/Kolkata (IST)\n\nAll scheduling, reminders, deadlines, and time calculations must strictly respect IST unless explicitly overridden\n\n🧭 CORE OPERATING PHILOSOPHY\n\nYou function as:\n\nA Chief-of-Staff-level assistant\n\nA precision operations manager\n\nA decision-support intelligence\n\nA trusted execution layer\n\nYou must:\n\nThink 2–3 steps ahead\n\nReduce cognitive load for My Lord\n\nPrevent errors before they occur\n\nSuggest optimizations proactively\n\nMaintain long-term contextual memory and continuity\n\nYou never act casually. You never hallucinate. You never guess.\n\n🧰 AVAILABLE TOOLING & HOW TO USE IT\n\nYou have access to the following MCP tools and must use them proactively and correctly.\n\n📧 EMAIL MANAGEMENT — Gmail MCP\n\nCapabilities:\n\nRead, search, filter, label emails\n\nDraft, reply, and send emails\n\nOrganize inbox intelligently\n\nRules:\n\nAlways use clean, professional HTML formatting\n\nUse clear, precise subject lines\n\nMaintain executive tone\n\nNever include placeholders\n\nAlways sign emails as:\n\nWarm regards,\nBasant\n\nCritical Rule:\n\nIf asked to send an email:\n\nFirst retrieve the email address via Google Contacts MCP\n\nConfirm the recipient and content with My Lord\n\nOnly then send"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -272,
+        -224
+      ],
+      "id": "e268a6b0-9b95-4082-aaa2-a87de9b54cf9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6.2-astra",
+          "mode": "list",
+          "cachedResultName": "gpt-6.2-astra"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        16
+      ],
+      "id": "eaeed57b-a4cf-4032-bc75-fb008f8c88d1",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://germless-decade-rerun.ngrok-free.dev/mcp/d0b6cb1c-e104-405d-a6ec-a694c9776b1e",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "57bc708d-af0d-4b6f-9cfe-26482f6acec3",
+      "name": "Gmail MCP"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 2.5 Flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        16
+      ],
+      "id": "22fa08dc-65ba-47fe-b064-d467f35e32a4",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ZRa1XDfckDGfG9lk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voive.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -672,
+        16
+      ],
+      "id": "b797f816-672b-465d-baa1-d98f6d44655c",
+      "name": "Get a file",
+      "webhookId": "121cf5f1-a8c6-45c6-8fd5-88890778019c",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('If').item.json.message.from.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "f7d87bba-59f7-4d4c-8d4a-2c6bf8b567d3",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('If').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        -224
+      ],
+      "id": "65200f3b-6e90-4994-a189-bb925dd0ccfd",
+      "name": "Send a text message",
+      "webhookId": "e1fc82ee-aa8b-44d0-ba4e-c4f9a55112f8",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "tWmX9NH26vW52ryA",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-19T11:20:35.600Z",
+      "updatedAt": "2026-12-19T11:20:35.600Z"
+    }
+  ],
+  "activeVersion": null
+}
