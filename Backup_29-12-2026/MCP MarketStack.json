@@ -1,0 +1,141 @@
+{
+  "id": "qjoxQtJSsE2yiwbC",
+  "name": "MCP MarketStack",
+  "active": true,
+  "activeVersionId": "cfa8eeed-59ee-4fa0-9ca1-f8fca93bc519",
+  "createdAt": "2026-12-08T11:01:07.219Z",
+  "updatedAt": "2026-12-19T07:32:05.239Z",
+  "isArchived": false,
+  "versionId": "cfa8eeed-59ee-4fa0-9ca1-f8fca93bc519",
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "c8e5730f-e83e-411a-b204-20d56d7e3f80"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6bfa97be-9c9e-4879-a305-16238c68501f",
+      "name": "MCP Server Trigger",
+      "webhookId": "c8e5730f-e83e-411a-b204-20d56d7e3f80"
+    },
+    {
+      "parameters": {
+        "resource": "ticker",
+        "symbol": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticker', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.marketstackTool",
+      "typeVersion": 1,
+      "position": [
+        272,
+        80
+      ],
+      "id": "19931125-5f60-4582-a798-2bdbddd4e579",
+      "name": "Get a ticker in Marketstack",
+      "credentials": {
+        "marketstackApi": {
+          "id": "t0QPp2JdYhTRfVgt",
+          "name": "Marketstack account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Get a ticker in Marketstack": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "qjoxQtJSsE2yiwbC",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-08T11:01:07.225Z",
+      "updatedAt": "2026-12-08T11:01:07.225Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "cfa8eeed-59ee-4fa0-9ca1-f8fca93bc519",
+    "workflowId": "qjoxQtJSsE2yiwbC",
+    "nodes": [
+      {
+        "parameters": {
+          "path": "c8e5730f-e83e-411a-b204-20d56d7e3f80"
+        },
+        "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+        "typeVersion": 2.1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "6bfa97be-9c9e-4879-a305-16238c68501f",
+        "name": "MCP Server Trigger",
+        "webhookId": "c8e5730f-e83e-411a-b204-20d56d7e3f80"
+      },
+      {
+        "parameters": {
+          "resource": "ticker",
+          "symbol": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Ticker', ``, 'string') }}"
+        },
+        "type": "n8n-nodes-base.marketstackTool",
+        "typeVersion": 1,
+        "position": [
+          272,
+          80
+        ],
+        "id": "19931125-5f60-4582-a798-2bdbddd4e579",
+        "name": "Get a ticker in Marketstack",
+        "credentials": {
+          "marketstackApi": {
+            "id": "t0QPp2JdYhTRfVgt",
+            "name": "Marketstack account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Get a ticker in Marketstack": {
+        "ai_tool": [
+          [
+            {
+              "node": "MCP Server Trigger",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kumar basant.kumar.bui.22@gmail.com",
+    "name": "Version cfa8eeed",
+    "description": "",
+    "autosaved": true,
+    "createdAt": "2026-12-19T07:32:05.242Z",
+    "updatedAt": "2026-12-19T07:32:10.000Z"
+  }
+}
