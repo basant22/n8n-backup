@@ -1,0 +1,557 @@
+{
+  "id": "8eS4QddCw0iPPQQU",
+  "name": "Visual Rag:Upload",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-01T12:13:53.285Z",
+  "updatedAt": "2026-12-03T09:20:17.658Z",
+  "isArchived": false,
+  "versionId": "14ae0c13-0583-4e64-a2ca-6e3d806f8d44",
+  "triggerCount": 2,
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5cd405fa-c2ed-4df9-982e-334d84b0e75e",
+              "leftValue": "={{ $json.mimeType }}",
+              "rightValue": "image/",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -656,
+        -128
+      ],
+      "id": "97cdef06-c142-4e90-8c76-cb719d2bd019",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "text": "You are an expert image analysis assistant working on an image knowledge base.\n\nAnalyze the provided image carefully.\n\nExtract the following information:\n\n1. Detailed description of the image.\n2. Main objects visible.\n3. Buildings, people, vehicles, equipment or other relevant objects.\n4. Colors, shapes and visible characteristics.\n5. Damage or defects, if any.\n6. Safety hazards, if any.\n7. Text visible in the image, if readable.\n8. Location or environment type, if identifiable from visual evidence.\n9. Relevant searchable keywords.\n10.Name of the image.\n11.Mime type of image.\n12.File size of image.\n\nDo not invent information that is not visible.\n\nReturn a structured JSON response:\n\n{\n  \"description\": \"Detailed image description\",\n  \"objects\": [],\n  \"categories\": [],\n  \"damage\": [],\n  \"safety_hazards\": [],\n  \"visible_text\": [],\n  \"environment\": \"\",\n  \"file_name\":\"\",\n   \"mime_type\":\"\",\n   \"file_size\":0kb,\n  \"keywords\": []\n}",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        -144
+      ],
+      "id": "0d9b7240-9d7a-45f9-8593-1ca389a06294",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ZRa1XDfckDGfG9lk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn $input.all().map((item, index) => {\n  const result = item.json;\n\n  // Join all Gemini text parts\n  const response = result.content?.parts\n    ?.map(part => part.text || '')\n    .join('') ||\n    result.text ||\n    result.output ||\n    '';\n\n  // Remove Markdown code fences\n  const clean = String(response)\n    .replace(/```json/gi, '')\n    .replace(/```/g, '')\n    .trim();\n\n  try {\n    const analysis = JSON.parse(clean);\n\n    return {\n      json: {\n        file_name: analysis.file_name,\n      file_size:analysis.file_size+\"kB\",\n      mime_type:analysis.mime_type,\n\n        description: analysis.description || '',\n\n        searchable_text: [\n          analysis.description || '',\n          ...(analysis.objects || []),\n          ...(analysis.categories || []),\n          ...(analysis.damage || []),\n          ...(analysis.safety_hazards || []),\n          ...(analysis.visible_text || []),\n          ...(analysis.keywords || [])\n        ].join(' '),\n\n        metadata: analysis\n      },\n      pairedItem: index\n    };\n\n  } catch (error) {\n    throw new Error(\n      `Image ${index + 1}: Invalid Gemini JSON. ${error.message}`\n    );\n  }\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        -144
+      ],
+      "id": "d2ae0486-6b00-47c8-a14f-4432a54078ff",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "mongoCollection": {
+          "__rl": true,
+          "value": "image_rag",
+          "mode": "list",
+          "cachedResultName": "image_rag"
+        },
+        "vectorIndexName": "image_index",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreMongoDBAtlas",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        -160
+      ],
+      "id": "b2a9d320-fa56-4c6f-906c-c70cf9ee8ad2",
+      "name": "MongoDB Atlas Vector Store",
+      "credentials": {
+        "mongoDb": {
+          "id": "9VjxHncxWiA7KFiU",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        32
+      ],
+      "id": "2a880ba0-faf8-4b06-a797-2a7b60dc21a8",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $('Code in JavaScript').item.json.values()}}\n{{ $('Code in JavaScript').item.json.metadata.values()}}\n{{ $('Code in JavaScript').item.json.metadata.objects.values()}}\n{{ $('Code in JavaScript').item.json.metadata.categories.values()}}\n{{ $('Code in JavaScript').item.json.metadata.visible_text.values()}}\n{{ $('Code in JavaScript').item.json.metadata.keywords.values()}}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "file_name",
+                "value": "={{ $('Code in JavaScript').item.json.file_name }}"
+              },
+              {
+                "name": "image_url",
+                "value": "={{ $('Code in JavaScript').item.json.image_url }}"
+              },
+              {
+                "name": "=categories",
+                "value": "={{ $('Code in JavaScript').item.json.metadata.categories.join(',') }}"
+              },
+              {
+                "name": "environment",
+                "value": "={{ $('Code in JavaScript').item.json.metadata.environment }}"
+              },
+              {
+                "name": "file_id",
+                "value": "={{ $('Code in JavaScript').item.json.file_id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        -16
+      ],
+      "id": "427684bf-fdd9-4f7f-9f83-3429fef20f2c",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -752,
+        -400
+      ],
+      "id": "04d5c1e4-52d2-478e-b6ce-3ccd4fbd851c",
+      "name": "When chat message received",
+      "webhookId": "21075295-ee07-4465-a03a-9719ee231dde"
+    },
+    {
+      "parameters": {
+        "promptType": "=define",
+        "text": "={\n\"Query\":{{ $json.chatInput }}\n}",
+        "options": {
+          "systemMessage": "You are a helpful assistant get the user query and use the Image_rag_system tool and answer the query ."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -336,
+        -480
+      ],
+      "id": "60f93249-ee00-4449-8d08-4c6d5aa6ad44",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        -272
+      ],
+      "id": "9276661b-e76c-4e69-8b64-a00c5038f703",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -336,
+        -272
+      ],
+      "id": "be8a7f72-135f-49e3-aef0-6606077df244",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        -176
+      ],
+      "id": "ac77ed32-40bc-4c59-b789-4c256b742911",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search image_rag and retrieve relevant information based on the user's question.",
+        "mongoCollection": {
+          "__rl": true,
+          "value": "image_rag",
+          "mode": "list",
+          "cachedResultName": "image_rag"
+        },
+        "vectorIndexName": "image_index",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreMongoDBAtlas",
+      "typeVersion": 1.3,
+      "position": [
+        32,
+        -336
+      ],
+      "id": "c4c22fc2-9e04-4327-b831-1de5336b6ee0",
+      "name": "Image_rag_system",
+      "credentials": {
+        "mongoDb": {
+          "id": "9VjxHncxWiA7KFiU",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        144,
+        128
+      ],
+      "id": "96ec0cfe-6da1-41c6-9d29-9b51b0df620f",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1184,
+        48
+      ],
+      "id": "cb11f6f0-f511-49ed-acde-18d8c665dcb1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -800,
+        -144
+      ],
+      "id": "8c890a73-7733-436e-8018-df83a9a83f4c",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "EnWzblwGbxueVTVX",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1d2d-puCBx8zvyKMvnvpeIJmjlOd0DNx4",
+            "mode": "list",
+            "cachedResultName": "VisualRag",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1d2d-puCBx8zvyKMvnvpeIJmjlOd0DNx4"
+          }
+        },
+        "options": {
+          "fields": [
+            "mimeType",
+            "id",
+            "name"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1008,
+        32
+      ],
+      "id": "1664d643-06ef-40c8-95ab-139c0a053ff4",
+      "name": "Search files and folders",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "EnWzblwGbxueVTVX",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "MongoDB Atlas Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "MongoDB Atlas Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "MongoDB Atlas Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Image_rag_system",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image_rag_system": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Google Drive Trigger": {
+      "lastTimeChecked": "2026-12-03T05:24:30Z"
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "8eS4QddCw0iPPQQU",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-01T12:13:53.340Z",
+      "updatedAt": "2026-12-01T12:13:53.340Z"
+    }
+  ],
+  "activeVersion": null
+}
