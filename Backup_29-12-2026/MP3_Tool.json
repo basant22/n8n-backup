@@ -1,0 +1,165 @@
+{
+  "id": "50Jy0aTXB5Jc9Bht",
+  "name": "MP3_Tool",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-04T07:41:02.916Z",
+  "updatedAt": "2026-12-05T18:33:57.355Z",
+  "isArchived": false,
+  "versionId": "1617b605-a30e-42fb-b591-c18137301d68",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "{{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"gemini-3.8-flash-tts\",\n  \"input\": [\n    {\n      \"type\": \"user_input\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"नमस्ते! आप कैसे हैं? आपका दिन शुभ हो।\",\n          \"annotations\": [\n            {\n              \"type\": \"speech_metadata\",\n              \"style\": \"natural and friendly\"\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"response_format\": {\n    \"type\": \"audio\"\n  },\n  \"generation_config\": {\n    \"speech_config\": [\n      {\n        \"voice\": \"Kore\"\n      }\n    ]\n  }\n}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        352
+      ],
+      "id": "ee5c6555-4944-4dfb-b729-ce934743a139",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.steps[0].content[0].data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        352
+      ],
+      "id": "80ee5b9a-7a3d-4123-85de-e86e0be0f422",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "={{ $($('first_node').item.json.ChatId }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        352
+      ],
+      "id": "be26c335-6adb-4720-a4a3-c3a6ced854d0",
+      "name": "Send an audio file",
+      "webhookId": "1413c509-95e8-4263-89d7-b1b8a4450817",
+      "credentials": {
+        "telegramApi": {
+          "id": "8XKENM2wdr6VCWDj",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Name"
+            },
+            {
+              "name": "ChatId"
+            }
+          ]
+        },
+        "returnOutput": "allRuns"
+      },
+      "id": "c055762a-8fe7-4141-a639-df2372f30060",
+      "typeVersion": 1.1,
+      "name": "first_node",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        192,
+        336
+      ]
+    }
+  ],
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Send an audio file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "first_node": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "50Jy0aTXB5Jc9Bht",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-04T07:41:02.931Z",
+      "updatedAt": "2026-12-04T07:41:02.931Z"
+    }
+  ],
+  "activeVersion": null
+}
