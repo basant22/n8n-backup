@@ -1,0 +1,309 @@
+{
+  "id": "zY02oHwQRoSncIMm",
+  "name": "AI Post Engine",
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-28T14:27:49.419Z",
+  "updatedAt": "2026-12-29T09:46:37.722Z",
+  "isArchived": false,
+  "versionId": "6b14b521-7f0f-4680-a6e0-1bd526950537",
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "73286536-9baa-4db2-a5fd-6376ce73c8fc",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        -208
+      ],
+      "id": "4dff8e64-03b4-4cd6-b0de-d1c6760a89d6",
+      "name": "Webhook",
+      "webhookId": "73286536-9baa-4db2-a5fd-6376ce73c8fc"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8cc60af-c27c-4a5f-b3c0-94be2cf6a5e2",
+              "name": "topic",
+              "value": "={{ $json.body.topic }}",
+              "type": "string"
+            },
+            {
+              "id": "c1c23f28-5ee1-4645-a838-224ad747c8cf",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "8036c8ee-0481-46a3-a211-505cad5861f4",
+              "name": "style",
+              "value": "={{ $json.body.style }}",
+              "type": "string"
+            },
+            {
+              "id": "2dcc786e-c374-4750-9d0d-2dca842e9088",
+              "name": "mood",
+              "value": "={{ $json.body.mood }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -512,
+        -48
+      ],
+      "id": "e19ecacd-3ff2-45c0-a97b-c3fd3459c0a6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\"Create one short, powerful quote under 8 words about {{ $json.topic }}\", Make it clear, bold an impactful , No emoji,No hashtags\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -288,
+        -208
+      ],
+      "id": "7180b30b-ba1b-4bd8-8b05-7e17b43efcc3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6-luna",
+          "mode": "list",
+          "cachedResultName": "gpt-6-luna"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        112
+      ],
+      "id": "52ca3477-b7c9-4efa-ac41-65351955f244",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-image-2",
+          "mode": "list",
+          "cachedResultName": "GPT-IMAGE-2"
+        },
+        "prompt": "=Create a high quality social media post post image about  {{ $('Edit Fields').item.json.topic }},\nwith bold, large, claen typography displaying quote {{ $('Edit Fields').item.json.mood }}.\nModern design, use human minimal and professional layout , centered composition, strong visual hirarchy, cinamatic lighting,high contrast,4k fresolution, visually appealing,Instagram-ready,ensure text is clear,readable and well positined.No blur,no watermark,no distortion,no messy layout\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        32,
+        -208
+      ],
+      "id": "fe879400-1488-4ac7-8487-bd8c39f63262",
+      "name": "Generate an image",
+      "credentials": {
+        "openAiApi": {
+          "id": "mfgIA9ehIeGqFQzS",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a social media expert.\nCreate a catchy caption with emoji, hashtag and hooks.\n {{ $json.topic }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -304,
+        0
+      ],
+      "id": "2bb4c306-64bd-4c43-a563-a8dad1b330bc",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        80,
+        16
+      ],
+      "id": "dc21b2f6-92c3-4bd0-8742-d3e4fb896a81",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "basant.kumar.bui.22@gmail.com",
+        "subject": "=AI Image With Topic  {{ $('Edit Fields').item.json.topic }}",
+        "message": "=<h2>Your social media post</h2>\n<p style=\"font-family: Arial, sans-serif; line-height: 1.6; color: #333;\">\n  {{ $json.output.replace(/\\n/g, '<br>') }}\n</p>",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        -16
+      ],
+      "id": "8c51cba9-b979-401b-bdab-32b29151229a",
+      "name": "Send a message",
+      "webhookId": "8401c5d6-f805-4b66-8de6-2f2c6e212f71",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GJNaDRTp9dxayWTi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "zY02oHwQRoSncIMm",
+      "projectId": "wkdIwpFTb0JbLAk9",
+      "createdAt": "2026-12-28T14:27:49.470Z",
+      "updatedAt": "2026-12-28T14:27:49.470Z"
+    }
+  ],
+  "activeVersion": null
+}
